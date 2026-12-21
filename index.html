@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write to Norvane</title>
+<meta name="description" content="Start an email to Norvane with the right questions already written in.">
+<meta name="theme-color" content="#172621">
+<style>
+:root{--forest:#172621;--forest2:#20332C;--cream:#F4F1EA;--paper:#FAF8F3;--ink:#1B2420;--muted:#646C66;--line:#DCD6CA;--sage-d:#4F6F5E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+.serif{font-family:Gelasio,Georgia,"Times New Roman",serif;font-weight:400}
+header{background:var(--forest);color:var(--cream);padding:28px 22px 30px}
+.wrap{max-width:620px;margin:0 auto}
+.brand{font-size:12px;letter-spacing:.08em;font-weight:600;margin-bottom:22px;opacity:.9}
+h1{font-size:34px;line-height:1.12}
+header p{color:#C9D3CC;margin-top:10px;font-size:15px}
+.mail{display:inline-block;margin-top:14px;color:#fff;font-size:16px;border-bottom:1px solid #4C6158;text-decoration:none}
+main{padding:22px 22px 40px}
+.label{font-size:13px;color:var(--sage-d);font-weight:500;margin:6px 0 10px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.topics button{font:inherit;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.topics button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:12px}
+.card h2{font-size:21px;margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.btn:focus-visible,.topics button:focus-visible{outline:3px solid #7FA38D;outline-offset:2px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.apps .btn{font-weight:500}
+.fallback{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.fallback p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--forest);color:var(--cream);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+details summary{cursor:pointer;font-size:14px;color:var(--sage-d);margin-top:14px}
+footer{font-size:12.5px;color:var(--muted);text-align:center;padding:0 22px 30px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">NORVANE</div>
+  <h1 class="serif">Write to us</h1>
+  <p>Pick a topic and how you want to write. Your email opens with our address and the questions already in it. Fill in the blanks and send. We reply within one working day.</p>
+  <a class="mail" id="mailAddr" href="#"></a>
+</div></header>
+
+<main><div class="wrap">
+  <div class="label">What is it about?</div>
+  <div class="topics" id="topics" role="group" aria-label="Topic"></div>
+
+  <section class="card">
+    <h2 class="serif">Gmail</h2>
+    <div class="hint" id="gmailHint"></div>
+    <div class="btns">
+      <a class="btn pri" id="gmailApp">Open the Gmail app</a>
+      <a class="btn" id="gmailWeb" target="_blank" rel="noopener">Open Gmail in the browser</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="serif">Outlook</h2>
+    <div class="hint" id="outlookHint"></div>
+    <div class="btns">
+      <a class="btn pri" id="outlookApp">Open the Outlook app</a>
+      <a class="btn" id="outlookWeb" target="_blank" rel="noopener">Outlook.com in the browser</a>
+      <a class="btn" id="outlookWork" target="_blank" rel="noopener">Work account (Microsoft 365)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="serif">Another email app</h2>
+    <div class="hint" id="otherHint"></div>
+    <div class="btns"><a class="btn pri" id="mailto">Choose my email app</a></div>
+    <div class="apps" id="iosApps" hidden>
+      <a class="btn" id="yahooApp">Yahoo Mail app</a>
+      <a class="btn" id="sparkApp">Spark app</a>
+      <a class="btn" id="yahooWeb" target="_blank" rel="noopener">Yahoo Mail in the browser</a>
+    </div>
+  </section>
+
+  <div class="fallback">
+    <p>Nothing opened? Copy our address and the questions, and paste them into any email.</p>
+    <div class="btns">
+      <button class="btn pri" id="copyAddr" type="button">Copy our email address</button>
+      <button class="btn" id="copyBody" type="button">Copy the questions</button>
+    </div>
+    <details><summary>Show the questions</summary><pre id="bodyPreview"></pre></details>
+  </div>
+</div></main>
+<footer>Norvane, design and software studio</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var EMAIL = 'kouroshsoudavi.a@gmail.com';
+  var TOPICS = {
+    website:  { label: 'New website or store', subject: 'Website project enquiry', what: 'a new website or online store' },
+    app:      { label: 'Web app, platform or mobile app', subject: 'App project enquiry', what: 'a web app, platform or mobile app' },
+    redesign: { label: 'Redesign of a site', subject: 'Website redesign enquiry', what: 'a redesign of our existing website' },
+    question: { label: 'A question', subject: 'Question for Norvane', what: null }
+  };
+
+  function body(what) {
+    var l = what === null
+      ? ['Hi Norvane team,', '', 'I have a question:', '', '', 'My name:', 'Company / website:', 'Country:', '', 'Thanks,']
+      : ['Hi Norvane team,', '', 'I would like to talk about ' + what + '.', '',
+         '1. What I want to build:', '', '2. Who will use it:', '', '3. Must-have features:', '',
+         '4. When I need it live:', '', '5. Sites or apps I like (links):', '', '6. Budget range (optional):', '',
+         'My name:', 'Company / website:', 'Country:', '', 'Thanks,'];
+    return l.join('\r\n');
+  }
+
+  // platform
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var isMobile = isIOS || isAndroid;
+
+  var params = new URLSearchParams(location.search);
+  var topic = TOPICS[params.get('t')] ? params.get('t') : 'website';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var e = encodeURIComponent;
+
+  function androidIntent(pkg, su, bo, fallback) {
+    return 'intent:' + EMAIL + '?subject=' + e(su) + '&body=' + e(bo) +
+      '#Intent;scheme=mailto;package=' + pkg + ';S.browser_fallback_url=' + e(fallback) + ';end';
+  }
+
+  function render() {
+    var t = TOPICS[topic], su = t.subject, bo = body(t.what);
+    var gmailWeb = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + e(EMAIL) + '&su=' + e(su) + '&body=' + e(bo);
+    var outlookWeb = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+    var outlookWork = 'https://outlook.office.com/mail/deeplink/compose?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+    var mailto = 'mailto:' + EMAIL + '?subject=' + e(su) + '&body=' + e(bo);
+
+    $('gmailWeb').href = gmailWeb;
+    $('outlookWeb').href = outlookWeb;
+    $('outlookWork').href = outlookWork;
+    $('mailto').href = mailto;
+    $('yahooWeb').href = 'https://compose.mail.yahoo.com/?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+    $('bodyPreview').textContent = bo;
+
+    if (isIOS) {
+      $('gmailApp').href = 'googlegmail://co?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+      $('outlookApp').href = 'ms-outlook://compose?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+      $('yahooApp').href = 'ymail://mail/compose?to=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+      $('sparkApp').href = 'readdle-spark://compose?recipient=' + e(EMAIL) + '&subject=' + e(su) + '&body=' + e(bo);
+    } else if (isAndroid) {
+      $('gmailApp').href = androidIntent('com.google.android.gm', su, bo, gmailWeb);
+      $('outlookApp').href = androidIntent('com.microsoft.office.outlook', su, bo, outlookWeb);
+    } else {
+      // desktop: Outlook desktop opens through mailto when it is the default mail program
+      $('outlookApp').href = mailto;
+    }
+  }
+
+  // platform-specific text and visibility
+  if (isIOS) {
+    $('gmailHint').textContent = 'iPhone and iPad will ask to open the Gmail app. If it is not installed, use the browser button.';
+    $('outlookHint').textContent = 'Opens the Outlook app if it is installed, or write from Outlook on the web.';
+    $('otherHint').textContent = 'Opens your default mail app (Mail, unless you changed it in Settings), or pick one below.';
+    $('iosApps').hidden = false;
+  } else if (isAndroid) {
+    $('gmailHint').textContent = 'Opens the Gmail app. If it is not installed, Gmail opens in your browser instead.';
+    $('outlookHint').textContent = 'Opens the Outlook app. If it is not installed, Outlook opens in your browser instead.';
+    $('otherHint').textContent = 'Your phone shows the email apps you have installed. Pick one.';
+  } else {
+    $('gmailApp').hidden = true;
+    $('gmailWeb').classList.add('pri');
+    $('gmailHint').textContent = 'Gmail has no computer app, so it opens in your browser.';
+    $('outlookApp').textContent = 'Open the Outlook program';
+    $('outlookHint').textContent = 'The program opens if Outlook is your default mail app. Otherwise use Outlook on the web.';
+    $('mailto').textContent = 'Open my mail program';
+    $('otherHint').textContent = 'Opens your default mail program, such as Apple Mail, Thunderbird or Outlook.';
+  }
+
+  // topics
+  Object.keys(TOPICS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = TOPICS[k].label;
+    b.setAttribute('aria-pressed', k === topic ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      topic = k;
+      Array.prototype.forEach.call($('topics').children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      try { history.replaceState(null, '', '?t=' + k); } catch (err) {}
+      render();
+    });
+    $('topics').appendChild(b);
+  });
+
+  $('mailAddr').textContent = EMAIL;
+  $('mailAddr').href = 'mailto:' + EMAIL;
+
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 1800); }
+  function copy(text, msg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { legacy(text, msg); });
+    } else { legacy(text, msg); }
+  }
+  function legacy(text, msg) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg); } catch (err) { toast('Copy did not work. Select the text instead.'); }
+    document.body.removeChild(ta);
+  }
+  $('copyAddr').addEventListener('click', function () { copy(EMAIL, 'Email address copied'); });
+  $('copyBody').addEventListener('click', function () { copy(body(TOPICS[topic].what), 'Questions copied'); });
+
+  render();
+})();
+</script>
+</body>
+</html>
